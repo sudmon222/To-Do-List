@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="background-shape background-shape--one"></div>
+        <div class="background-shape background-shape--two"></div>
+        <div class="todo-app">
+            <div class="app-header">
+                <div>
+                    <p class="eyebrow">Plan with clarity</p>
+                    <h1>To-Do List <img src="images/icon.png" alt="Checklist icon"></h1>
+                    <p class="subtitle">Stay on top of your day with a calmer, smarter task space.</p>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">
+                    <span id="theme-icon">&#9789;</span>
+                    <span id="theme-label">Night</span>
+                </button>
+            </div>
+
+            <div class="date-banner">
+                <p>Today</p>
+                <strong id="today-date"></strong>
+            </div>
+
+            <div class="input-panel">
+                <div class="row">
+                    <input type="text" id="input-box" placeholder="What needs your attention?">
+                    <div class="days-control">
+                        <label for="days-box">Days</label>
+                        <input type="number" id="days-box" min="1" value="1" aria-label="Days to complete task">
+                    </div>
+                    <button id="add-task-btn" type="button">Add Task</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span id="tasks-total">0</span>
+                        <small>Total Tasks</small>
+                    </div>
+                    <div class="stat-card">
+                        <span id="tasks-remaining">0</span>
+                        <small>Remaining</small>
+                    </div>
+                    <div class="stat-card">
+                        <span id="tasks-completed">0</span>
+                        <small>Completed</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="filters" role="tablist" aria-label="Task filters">
+                    <button class="filter-btn active" type="button" data-filter="all">All</button>
+                    <button class="filter-btn" type="button" data-filter="active">Active</button>
+                    <button class="filter-btn" type="button" data-filter="completed">Completed</button>
+                </div>
+                <button id="clear-completed" class="secondary-btn" type="button">Clear Completed</button>
+            </div>
+
+            <section id="reminder-panel" class="reminder-panel" aria-live="polite">
+                <div class="reminder-header">
+                    <h3>Reminders</h3>
+                    <p id="reminder-summary">No reminders right now.</p>
+                </div>
+                <ul id="reminder-list" class="reminder-list"></ul>
+            </section>
+
+            <div class="summary-bar">
+                <p id="progress-text">0 tasks left</p>
+                <div class="progress-track" aria-hidden="true">
+                    <span id="progress-fill"></span>
+                </div>
+            </div>
+
+            <ul id="list-container"></ul>
+            <p id="empty-state" class="empty-state">No tasks here yet. Add one to get started.</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
